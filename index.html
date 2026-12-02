@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio7 Lotus Thalang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef5ef; --surface:#ffffff; --ink:#1b2a21; --muted:#5b6e61; --line:#d3e0d6;
+  --accent:#2e7d4f; --accent-ink:#ffffff; --danger:#b3261e; --chip:#e1efe5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a14; --surface:#16251c; --ink:#e6f0e9; --muted:#8fa699; --line:#274033;
+    --accent:#6cc48f; --accent-ink:#06210f; --danger:#ff8a80; --chip:#1e3427;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a14; --surface:#16251c; --ink:#e6f0e9; --muted:#8fa699; --line:#274033;
+  --accent:#6cc48f; --accent-ink:#06210f; --danger:#ff8a80; --chip:#1e3427;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* login */
+.login{min-height:100%;display:grid;place-items:center;padding:24px}
+.login-box{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px 28px}
+.login-box h1{font-size:1.4rem;margin:0 0 4px;font-weight:600}
+.login-box p{margin:0 0 24px;color:var(--muted);font-size:.95rem}
+label{display:block;font-size:.9rem;font-weight:500;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:16px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;padding:12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:1rem}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:var(--danger);font-size:.9rem;min-height:1.4em;margin:-4px 0 12px}
+
+/* hub */
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:600;font-size:1.05rem;margin-right:auto}
+.who{color:var(--muted);font-size:.9rem}
+.out{background:transparent;border:1px solid var(--line);color:var(--ink);padding:7px 14px;border-radius:8px;font-size:.9rem}
+main{max-width:1000px;margin:0 auto;padding:24px 20px 64px}
+.search{max-width:420px;margin-bottom:28px}
+.search input{margin:0}
+.group{margin-bottom:34px}
+.group h2{font-size:1.05rem;font-weight:600;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:inline-block}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.links a{display:block;height:100%;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.links a:hover{border-color:var(--accent);background:var(--chip)}
+.links .t{font-weight:500;display:block}
+.links .d{color:var(--muted);font-size:.85rem;display:block;margin-top:2px}
+.empty{padding:36px 20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:no-preference){.links a{transition:border-color .15s}}
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form class="login-box" id="form" autocomplete="on">
+    <h1>Studio7 Lotus Thalang</h1>
+    <p>เข้าสู่ระบบด้วยรหัสพนักงาน</p>
+    <label for="u">รหัสพนักงาน</label>
+    <input id="u" name="username" inputmode="numeric" autocomplete="username" required>
+    <label for="p">รหัสผ่าน</label>
+    <input id="p" name="password" type="password" inputmode="numeric" autocomplete="current-password" required>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="go" type="submit">เข้าสู่ระบบ</button>
+  </form>
+</section>
+
+<div id="hub" hidden>
+  <header class="top"><div class="top-in">
+    <span class="brand">Studio7 Lotus Thalang</span>
+    <span class="who" id="who"></span>
+    <button class="out" id="logout" type="button">ออกจากระบบ</button>
+  </div></header>
+  <main>
+    <div class="search"><label for="q" class="sr" style="position:absolute;left:-9999px">ค้นหาเมนู</label>
+      <input id="q" type="search" placeholder="ค้นหาเมนู"></div>
+    <div id="menu"></div>
+  </main>
+</div>
+
+<script>
+/* ============ 1) รายชื่อผู้ใช้ (เข้ารหัสแล้ว สร้างจาก gen-users.js) ============ */
+const USERS = [
+  {
+    "h": "6b4ab62cb36c5024d495e55fa94064fb11667ca87e72392ab1e578a2dbeb3041",
+    "s": "rSG9whOnx0P1KrxkyH3E0g==",
+    "i": "hylQDMxITodQGIny",
+    "n": "6m+StK1q9Woc9wVmTUQLgld/EP7X7wxj7/8XUp40/I6VsXTReYOUc+qo+BQU54NW8ln056O79bliXA4="
+  },
+  {
+    "h": "b42f6f1ce9a39964cf55b7345f436c329d37fe461c7c4a5f4cc083fd5fa3734c",
+    "s": "ypZSLzVOQSUd5QUpuzxXEA==",
+    "i": "DDF91zY8ligVFoOD",
+    "n": "+YbJOhJZENl4AMieiHiij4ozwv2jcWCGh+IJQRw6eb4KbCr9klGYEh1ECq4zWD8ySE+gVXFhig0Pbyg="
+  },
+  {
+    "h": "8efa7c93d486925340f4555890fca375862ecafd3b1c07617400373920f16899",
+    "s": "F8yt6Zes4mcTpRj/X3hkbA==",
+    "i": "rbq8wJtNjET1jwOt",
+    "n": "9c3GpQvG14YSG5f+9nso+hX+reUaTcHnhvj8toFigkgncqg9j1wlrz3oXWM9trejiS9ySltV3xDbt5U="
+  },
+  {
+    "h": "b60824a8ef8a24e008029342ed9e1d93226b95bf5d45bf8fe6c3c76d9ed30d96",
+    "s": "qe4zaxdezpM6A0n8WG2cQA==",
+    "i": "WZM5MqQHYxAIA3xb",
+    "n": "Zsu3kk5cemZBySRUBdz4eaGu0sQNDkwgNo0R2hTny1eZuqwOx0YN+w3FJcIToPtbQfoaUbs+jMiHcVWFAyCmdDje+mVrDULkoNmHIjjoNKHjny7fM0vbY3w="
+  }
+];
+
+/* ============ 2) เมนูลิงก์ — แก้ตรงนี้เพื่อเพิ่ม/ลบเมนู ============
+   แต่ละกลุ่ม: { group: "ชื่อกลุ่ม", items: [ { title, url, desc } ] }          */
+const MENU = [
+  {
+    group: "ทั่วไป",
+    items: [
+      { title: "Rating", url: "https://rating.com7tracking.com", desc: "com7tracking" },
+    ],
+  },
+  // {
+  //   group: "ยอดขาย",
+  //   items: [
+  //     { title: "Dashboard ยอดขาย", url: "https://example.com", desc: "ดูยอดรายวัน" },
+  //   ],
+  // },
+];
+
+/* ============ ระบบล็อกอิน ============ */
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+
+async function sha256(s){ return hex(await crypto.subtle.digest('SHA-256', enc.encode(s))); }
+
+async function decryptName(u, id, pw){
+  const base = await crypto.subtle.importKey('raw', enc.encode(`${id}:${pw}`), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt:b64(u.s), iterations:100000, hash:'SHA-256'},
+    base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(u.i)}, key, b64(u.n));
+  return new TextDecoder().decode(pt);
+}
+
+async function tryLogin(id, pw){
+  const h = await sha256(`studio7:${id}:${pw}`);
+  const u = USERS.find(x => x.h === h);
+  if(!u) return null;
+  try { return await decryptName(u, id, pw); } catch { return id; }
+}
+
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function safeUrl(u){ try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch { return '#'; } }
+
+function renderMenu(filter=''){
+  const f = filter.trim().toLowerCase();
+  let html = '';
+  for(const g of MENU){
+    const items = g.items.filter(i => !f || `${i.title} ${i.desc||''} ${g.group}`.toLowerCase().includes(f));
+    if(!items.length) continue;
+    html += `<section class="group"><h2>${esc(g.group)}</h2><ul class="links">` +
+      items.map(i => `<li><a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer"><span class="t">${esc(i.title)}</span>${i.desc?`<span class="d">${esc(i.desc)}</span>`:''}</a></li>`).join('') +
+      `</ul></section>`;
+  }
+  if(!html) html = `<div class="empty">${MENU.length ? 'ไม่พบเมนูที่ค้นหา' : 'ยังไม่มีเมนู — เพิ่มลิงก์ในส่วน MENU ของไฟล์ index.html'}</div>`;
+  $('menu').innerHTML = html;
+}
+
+function showHub(name){
+  $('login').hidden = true; $('hub').hidden = false;
+  $('who').textContent = name;
+  renderMenu();
+}
+function showLogin(){
+  $('hub').hidden = true; $('login').hidden = false;
+  $('p').value = ''; $('u').focus();
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('go'); btn.disabled = true; $('err').textContent = '';
+  const id = $('u').value.trim(), pw = $('p').value;
+  const name = await tryLogin(id, pw);
+  btn.disabled = false;
+  if(name){
+    try { sessionStorage.setItem('s7hub', JSON.stringify({n:name, t:Date.now()})); } catch {}
+    showHub(name);
+  } else {
+    $('err').textContent = 'รหัสพนักงานหรือรหัสผ่านไม่ถูกต้อง';
+    $('p').value = ''; $('p').focus();
+  }
+});
+$('logout').addEventListener('click', () => { try { sessionStorage.removeItem('s7hub'); } catch {} showLogin(); });
+$('q').addEventListener('input', e => renderMenu(e.target.value));
+
+(function restore(){
+  try {
+    const s = JSON.parse(sessionStorage.getItem('s7hub') || 'null');
+    if(s && Date.now() - s.t < 8*3600*1000) return showHub(s.n);
+  } catch {}
+  $('u').focus();
+})();
+</script>
+</body>
+</html>
