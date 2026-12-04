@@ -18,24 +18,29 @@
     "group": "ตัวช่วยขาย",
     "items": [
       {
-        "title": "ตารางงาน 2744",
-        "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxJpML_YtgGpDgv9Ke6_bB54U_7ag9ZJk5aVVOTdQoTWU96YIBBbTVAsE2NbCTMMk6yq3WDHIrv__h/pubhtml#gid=466148926",
-        "desc": "(เช็คตารางการทำงานที่นี่) จะลาจะอะไรแจ้งล่วงหน้านะ"
-      },
-      {
         "title": "ระบบติดตามลูกค้า Cover+",
         "url": "https://script.google.com/macros/s/AKfycbzSrI6SG5tNauC0B-WED7CViEZnlfMZd_zSygb1jRM/dev",
         "desc": "ลูกค้าไม่รับวันนี้ก็ตามลูกค้ากลับมาซื้อสิ !!"
       },
       {
-        "title": "Apple Info. คู่มือจำเพาะ และ รายการดาวน์โหลด",
-        "url": "https://support.apple.com/th-th/docs",
-        "desc": "ไม่รู้อะไรก็เข้ามาหาซะ มีทุกรุ่น"
-      },
-      {
         "title": "Demo Apple Pencil",
         "url": "https://ttps://script.google.com/macros/s/AKfycby-l3sQ7RJ_czR4kKzfyjWQ61_y_qRrJbJU8TSYQkIPttNt3ysafksTNBfGYTk1K9yQtg/exec",
         "desc": "ขาย Pencil ไม่ได้ใช่ปะ ? ฝึกตัวเองก่อนไหม?"
+      },
+      {
+        "title": "Apple Info. คู่มือจำเพาะ และ รายการดาวน์โหลด",
+        "url": "https://support.apple.com/th-th/docs",
+        "desc": "ไม่รู้อะไรก็เข้ามาหาซะ มีทุกรุ่น"
+      }
+    ]
+  },
+  {
+    "group": "Other",
+    "items": [
+      {
+        "title": "ตารางงาน 2744",
+        "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxJpML_YtgGpDgv9Ke6_bB54U_7ag9ZJk5aVVOTdQoTWU96YIBBbTVAsE2NbCTMMk6yq3WDHIrv__h/pubhtml#gid=466148926",
+        "desc": "(เช็คตารางการทำงานที่นี่) จะลาจะอะไรแจ้งล่วงหน้านะ"
       }
     ]
   }
