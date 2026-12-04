@@ -1,0 +1,32 @@
+[
+  {
+    "group": "ส่งงาน",
+    "items": [
+      {
+        "title": "Try-on Apple Watch",
+        "url": "https://rating.com7tracking.com",
+        "desc": "(ลูกค้า2คน/PIA/วัน)"
+      },
+      {
+        "title": "PIA Daily Report",
+        "url": "https://script.google.com/macros/s/AKfycbwhyna8t6Yqggxm5INxLwjNQXFu0T_bnbWoTnsvgtoLcoq68l_vRhdE4kmIgD02922Asg/exec",
+        "desc": "(ส่งงานจบวันของกลุ่มพี่เอื้อ)"
+      }
+    ]
+  },
+  {
+    "group": "ตัวช่วยขาย",
+    "items": [
+      {
+        "title": "ระบบติดตามลูกค้า Cover+",
+        "url": "https://script.google.com/macros/s/AKfycbzSrI6SG5tNauC0B-WED7CViEZnlfMZd_zSygb1jRM/dev",
+        "desc": "Cover+"
+      },
+      {
+        "title": "ตารางงาน 2744",
+        "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxJpML_YtgGpDgv9Ke6_bB54U_7ag9ZJk5aVVOTdQoTWU96YIBBbTVAsE2NbCTMMk6yq3WDHIrv__h/pubhtml#gid=466148926",
+        "desc": "(เช็คตารางการทำงานที่นี่)"
+      }
+    ]
+  }
+]
