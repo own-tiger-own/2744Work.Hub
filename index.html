@@ -57,6 +57,30 @@ main{max-width:1000px;margin:0 auto;padding:24px 20px 64px}
 .links .t{font-weight:500;display:block}
 .links .d{color:var(--muted);font-size:.85rem;display:block;margin-top:2px}
 .empty{padding:36px 20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+
+/* edit mode */
+.toolbar{background:var(--chip);border-bottom:1px solid var(--line)}
+.toolbar-in{max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sm{font:inherit;font-size:.88rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.sm:hover:not(:disabled){border-color:var(--accent)}
+.sm:disabled{opacity:.4;cursor:default}
+.sm.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.sm.dng{color:var(--danger)}
+.status{font-size:.88rem;color:var(--muted);margin-left:auto}
+.g-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.g-head h2{margin:0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.card{height:100%;padding:14px 16px;background:var(--surface);border:1px dashed var(--accent);border-radius:10px;display:flex;flex-direction:column;gap:2px}
+.card .u{font-size:.78rem;color:var(--muted);word-break:break-all}
+.card .acts{margin-top:10px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:24px;width:min(440px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 16px;font-size:1.1rem}
+dialog select{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:16px}
+.dlg-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.dlg-btns .sm{padding:9px 18px}
+.hint{font-size:.82rem;color:var(--muted);margin:-8px 0 16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:.92rem;z-index:20;max-width:92vw}
 @media (prefers-reduced-motion:no-preference){.links a{transition:border-color .15s}}
 </style>
 </head>
@@ -79,14 +103,49 @@ main{max-width:1000px;margin:0 auto;padding:24px 20px 64px}
   <header class="top"><div class="top-in">
     <span class="brand">Studio7 Lotus Thalang</span>
     <span class="who" id="who"></span>
+    <button class="out" id="editBtn" type="button" hidden>แก้ไขเมนู</button>
     <button class="out" id="logout" type="button">ออกจากระบบ</button>
   </div></header>
+  <div class="toolbar" id="toolbar" hidden><div class="toolbar-in">
+    <button class="sm" id="addGroup" type="button">+ เพิ่มกลุ่ม</button>
+    <button class="sm" id="cfgBtn" type="button">ตั้งค่า GitHub</button>
+    <button class="sm pri" id="saveBtn" type="button">บันทึกขึ้น GitHub</button>
+    <button class="sm" id="cancelBtn" type="button">ออกจากโหมดแก้ไข</button>
+    <span class="status" id="status"></span>
+  </div></div>
   <main>
     <div class="search"><label for="q" class="sr" style="position:absolute;left:-9999px">ค้นหาเมนู</label>
       <input id="q" type="search" placeholder="ค้นหาเมนู"></div>
     <div id="menu"></div>
   </main>
 </div>
+
+
+<dialog id="dlgLink"><form id="fLink">
+  <h3 id="dlgLinkTitle">เพิ่มลิงก์</h3>
+  <label for="lg">กลุ่ม</label><select id="lg"></select>
+  <label for="lt">ชื่อเมนู</label><input id="lt" required>
+  <label for="lu">ลิงก์ (URL)</label><input id="lu" type="url" placeholder="https://..." required>
+  <label for="ld">คำอธิบายสั้นๆ (ไม่บังคับ)</label><input id="ld">
+  <div class="dlg-btns"><button type="button" class="sm" data-close>ยกเลิก</button><button class="sm pri" type="submit">ตกลง</button></div>
+</form></dialog>
+
+<dialog id="dlgGroup"><form id="fGroup">
+  <h3 id="dlgGroupTitle">เพิ่มกลุ่ม</h3>
+  <label for="gn">ชื่อกลุ่ม</label><input id="gn" required>
+  <div class="dlg-btns"><button type="button" class="sm" data-close>ยกเลิก</button><button class="sm pri" type="submit">ตกลง</button></div>
+</form></dialog>
+
+<dialog id="dlgCfg"><form id="fCfg">
+  <h3>ตั้งค่า GitHub</h3>
+  <label for="co">ชื่อบัญชี (owner)</label><input id="co" required>
+  <label for="cr">ชื่อ repo</label><input id="cr" required>
+  <label for="cb">Branch</label><input id="cb" required>
+  <label for="ct">Token (Personal Access Token)</label><input id="ct" type="password" autocomplete="off">
+  <p class="hint">Token เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ถูกส่งไปที่อื่นนอกจาก GitHub ห้ามแชร์ให้ใคร</p>
+  <div class="dlg-btns"><button type="button" class="sm" data-close>ยกเลิก</button><button class="sm pri" type="submit">บันทึก</button></div>
+</form></dialog>
+<div class="toast" id="toast" hidden></div>
 
 <script>
 /* ============ 1) รายชื่อผู้ใช้ (เข้ารหัสแล้ว สร้างจาก gen-users.js) ============ */
@@ -117,9 +176,9 @@ const USERS = [
   }
 ];
 
-/* ============ 2) เมนูลิงก์ — แก้ตรงนี้เพื่อเพิ่ม/ลบเมนู ============
-   แต่ละกลุ่ม: { group: "ชื่อกลุ่ม", items: [ { title, url, desc } ] }          */
-const MENU = [
+/* ============ 2) เมนูตั้งต้น (ใช้เมื่อยังไม่มีไฟล์ menu.json ใน repo) ============
+   หลังจากแก้ผ่านหน้าเว็บและบันทึกแล้ว เมนูจริงจะอยู่ในไฟล์ menu.json ของ repo */
+const DEFAULT_MENU = [
   {
     group: "ทั่วไป",
     items: [
@@ -129,22 +188,23 @@ const MENU = [
       { title: "ตารางงาน 2744", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxJpML_YtgGpDgv9Ke6_bB54U_7ag9ZJk5aVVOTdQoTWU96YIBBbTVAsE2NbCTMMk6yq3WDHIrv__h/pubhtml#gid=466148926", desc: "(เช็คตารางการทำงานที่นี่)" },
     ],
   },
-  // {
-  //   group: "ยอดขาย",
-  //   items: [
-  //     { title: "Dashboard ยอดขาย", url: "https://example.com", desc: "ดูยอดรายวัน" },
-  //   ],
-  // },
 ];
 
-/* ============ ระบบล็อกอิน ============ */
+/* รหัสพนักงานที่มีสิทธิ์แก้ไขเมนู */
+const ADMIN_ID = '23796';
+
+/* ============ ตัวช่วยทั่วไป ============ */
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder();
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+const clone = o => JSON.parse(JSON.stringify(o));
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function safeUrl(u){ try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch { return '#'; } }
+function toast(msg, ms=3500){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true, ms); }
 
+/* ============ ล็อกอิน ============ */
 async function sha256(s){ return hex(await crypto.subtle.digest('SHA-256', enc.encode(s))); }
-
 async function decryptName(u, id, pw){
   const base = await crypto.subtle.importKey('raw', enc.encode(`${id}:${pw}`), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey(
@@ -153,7 +213,6 @@ async function decryptName(u, id, pw){
   const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(u.i)}, key, b64(u.n));
   return new TextDecoder().decode(pt);
 }
-
 async function tryLogin(id, pw){
   const h = await sha256(`studio7:${id}:${pw}`);
   const u = USERS.find(x => x.h === h);
@@ -161,10 +220,31 @@ async function tryLogin(id, pw){
   try { return await decryptName(u, id, pw); } catch { return id; }
 }
 
-function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function safeUrl(u){ try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch { return '#'; } }
+/* ============ สถานะ ============ */
+let MENU = clone(DEFAULT_MENU);
+let me = null;          // {id, name}
+let editing = false, dirty = false;
 
-function renderMenu(filter=''){
+function cleanMenu(data){
+  if(!Array.isArray(data)) return null;
+  const out = [];
+  for(const g of data){
+    if(!g || typeof g.group !== 'string' || !Array.isArray(g.items)) return null;
+    out.push({ group: g.group, items: g.items.filter(i => i && typeof i.title === 'string' && typeof i.url === 'string')
+      .map(i => ({ title:i.title, url:i.url, desc: typeof i.desc === 'string' ? i.desc : '' })) });
+  }
+  return out;
+}
+
+async function loadMenu(){
+  try {
+    const r = await fetch('menu.json?v=' + Date.now(), {cache:'no-store'});
+    if(r.ok){ const m = cleanMenu(await r.json()); if(m) MENU = m; }
+  } catch {}
+}
+
+/* ============ แสดงเมนู ============ */
+function renderView(filter=''){
   const f = filter.trim().toLowerCase();
   let html = '';
   for(const g of MENU){
@@ -174,17 +254,198 @@ function renderMenu(filter=''){
       items.map(i => `<li><a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer"><span class="t">${esc(i.title)}</span>${i.desc?`<span class="d">${esc(i.desc)}</span>`:''}</a></li>`).join('') +
       `</ul></section>`;
   }
-  if(!html) html = `<div class="empty">${MENU.length ? 'ไม่พบเมนูที่ค้นหา' : 'ยังไม่มีเมนู — เพิ่มลิงก์ในส่วน MENU ของไฟล์ index.html'}</div>`;
+  if(!html) html = `<div class="empty">${MENU.length ? 'ไม่พบเมนูที่ค้นหา' : 'ยังไม่มีเมนู'}</div>`;
   $('menu').innerHTML = html;
 }
 
-function showHub(name){
+function renderEdit(){
+  let h = '';
+  MENU.forEach((g, gi) => {
+    h += `<section class="group"><div class="g-head"><h2>${esc(g.group)}</h2><div class="acts">
+      <button class="sm" data-a="g-up" data-g="${gi}" aria-label="เลื่อนกลุ่มขึ้น" ${gi===0?'disabled':''}>↑</button>
+      <button class="sm" data-a="g-down" data-g="${gi}" aria-label="เลื่อนกลุ่มลง" ${gi===MENU.length-1?'disabled':''}>↓</button>
+      <button class="sm" data-a="g-edit" data-g="${gi}">เปลี่ยนชื่อกลุ่ม</button>
+      <button class="sm" data-a="i-add" data-g="${gi}">+ เพิ่มลิงก์</button>
+      <button class="sm dng" data-a="g-del" data-g="${gi}">ลบกลุ่ม</button></div></div><ul class="links">`;
+    g.items.forEach((it, ii) => {
+      h += `<li><div class="card"><span class="t">${esc(it.title)}</span>${it.desc?`<span class="d">${esc(it.desc)}</span>`:''}<span class="u">${esc(it.url)}</span>
+        <div class="acts">
+          <button class="sm" data-a="i-up" data-g="${gi}" data-i="${ii}" aria-label="เลื่อนขึ้น" ${ii===0?'disabled':''}>↑</button>
+          <button class="sm" data-a="i-down" data-g="${gi}" data-i="${ii}" aria-label="เลื่อนลง" ${ii===g.items.length-1?'disabled':''}>↓</button>
+          <button class="sm" data-a="i-edit" data-g="${gi}" data-i="${ii}">แก้ไข</button>
+          <button class="sm dng" data-a="i-del" data-g="${gi}" data-i="${ii}">ลบ</button>
+        </div></div></li>`;
+    });
+    h += `</ul>${g.items.length ? '' : '<div class="empty">กลุ่มนี้ยังไม่มีลิงก์</div>'}</section>`;
+  });
+  if(!MENU.length) h = '<div class="empty">ยังไม่มีกลุ่ม — กด "+ เพิ่มกลุ่ม" ด้านบน</div>';
+  $('menu').innerHTML = h;
+}
+
+function render(){ editing ? renderEdit() : renderView($('q').value); }
+function markDirty(){ dirty = true; $('status').textContent = 'มีการแก้ไขที่ยังไม่ได้บันทึก'; render(); }
+
+/* ============ GitHub ============ */
+function cfg(){
+  let c = {};
+  try { c = JSON.parse(localStorage.getItem('s7cfg') || '{}'); } catch {}
+  if(!c.owner && /\.github\.io$/.test(location.hostname)) c.owner = location.hostname.split('.')[0];
+  if(!c.repo){ const p = location.pathname.split('/')[1]; if(p && !p.endsWith('.html')) c.repo = p; else if(c.owner) c.repo = c.owner + '.github.io'; }
+  c.branch = c.branch || 'main';
+  return c;
+}
+function gh(path, opts={}){
+  const c = cfg();
+  return fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/${path}`, {
+    ...opts,
+    headers: { 'Accept':'application/vnd.github+json', 'Authorization':'Bearer ' + c.token, ...(opts.headers||{}) }
+  });
+}
+function ghError(r){
+  if(r.status === 401) return 'Token ไม่ถูกต้องหรือหมดอายุ — เช็คที่ "ตั้งค่า GitHub"';
+  if(r.status === 403) return 'Token ไม่มีสิทธิ์เขียนไฟล์ (ต้องเปิด Contents: Read and write)';
+  if(r.status === 404) return 'ไม่พบ repo — เช็คชื่อบัญชี/ชื่อ repo และว่า token เข้าถึง repo นี้ได้';
+  return 'GitHub ตอบกลับผิดพลาด (' + r.status + ')';
+}
+async function remoteGet(){
+  const c = cfg();
+  const r = await gh(`contents/menu.json?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`);
+  if(r.status === 404) return {sha:null, menu:null};
+  if(!r.ok) throw new Error(ghError(r));
+  const j = await r.json();
+  const bin = atob(j.content.replace(/\s/g,''));
+  const text = new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0)));
+  return {sha:j.sha, menu: cleanMenu(JSON.parse(text))};
+}
+async function saveRemote(){
+  const c = cfg();
+  if(!c.token){ openCfg(); return; }
+  const btn = $('saveBtn'); btn.disabled = true; $('status').textContent = 'กำลังบันทึก...';
+  try {
+    const {sha} = await remoteGet();
+    const bytes = enc.encode(JSON.stringify(MENU, null, 2));
+    let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+    const body = { message: 'update menu', content: btoa(bin), branch: c.branch };
+    if(sha) body.sha = sha;
+    const r = await gh('contents/menu.json', {method:'PUT', body: JSON.stringify(body)});
+    if(!r.ok) throw new Error(ghError(r));
+    dirty = false;
+    $('status').textContent = 'บันทึกแล้ว';
+    toast('บันทึกขึ้น GitHub แล้ว — เว็บจะอัปเดตภายใน 1-2 นาที');
+  } catch(e){
+    $('status').textContent = 'บันทึกไม่สำเร็จ';
+    toast(e.message || 'บันทึกไม่สำเร็จ', 6000);
+  }
+  btn.disabled = false;
+}
+
+/* ============ โหมดแก้ไข ============ */
+async function enterEdit(){
+  const c = cfg();
+  if(!c.token){ openCfg(true); return; }
+  $('status').textContent = 'กำลังโหลดเมนูล่าสุด...';
+  try {
+    const {menu} = await remoteGet();
+    if(menu) MENU = menu;
+  } catch(e){ toast(e.message, 6000); $('status').textContent = ''; return; }
+  editing = true; dirty = false;
+  $('toolbar').hidden = false; $('editBtn').hidden = true; $('q').closest('.search').hidden = true;
+  $('status').textContent = '';
+  render();
+}
+async function exitEdit(){
+  if(dirty && !confirm('มีการแก้ไขที่ยังไม่ได้บันทึก ออกจากโหมดแก้ไขโดยไม่บันทึกใช่ไหม?')) return;
+  editing = false; dirty = false;
+  $('toolbar').hidden = true; $('editBtn').hidden = !isAdmin(); $('q').closest('.search').hidden = false;
+  await loadMenu(); render();
+}
+function isAdmin(){ return me && me.id === ADMIN_ID; }
+
+/* ============ หน้าต่างกรอกข้อมูล ============ */
+let linkCtx = null, groupCtx = null, afterCfg = false;
+function openLink(gi, ii){
+  linkCtx = {gi, ii};
+  const it = ii == null ? {title:'',url:'',desc:''} : MENU[gi].items[ii];
+  $('dlgLinkTitle').textContent = ii == null ? 'เพิ่มลิงก์' : 'แก้ไขลิงก์';
+  $('lg').innerHTML = MENU.map((g,k) => `<option value="${k}">${esc(g.group)}</option>`).join('');
+  $('lg').value = String(gi);
+  $('lt').value = it.title; $('lu').value = it.url; $('ld').value = it.desc || '';
+  $('dlgLink').showModal(); $('lt').focus();
+}
+function openGroup(gi){
+  groupCtx = {gi};
+  $('dlgGroupTitle').textContent = gi == null ? 'เพิ่มกลุ่ม' : 'เปลี่ยนชื่อกลุ่ม';
+  $('gn').value = gi == null ? '' : MENU[gi].group;
+  $('dlgGroup').showModal(); $('gn').focus();
+}
+function openCfg(thenEdit){
+  afterCfg = !!thenEdit;
+  const c = cfg();
+  $('co').value = c.owner || ''; $('cr').value = c.repo || ''; $('cb').value = c.branch || 'main'; $('ct').value = c.token || '';
+  $('dlgCfg').showModal();
+}
+document.querySelectorAll('dialog [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+
+$('fLink').addEventListener('submit', e => {
+  e.preventDefault();
+  let url = $('lu').value.trim();
+  if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  if(safeUrl(url) === '#'){ toast('ลิงก์ไม่ถูกต้อง'); return; }
+  const item = { title: $('lt').value.trim(), url, desc: $('ld').value.trim() };
+  const newG = Number($('lg').value);
+  if(linkCtx.ii == null) MENU[newG].items.push(item);
+  else if(newG === linkCtx.gi) MENU[newG].items[linkCtx.ii] = item;
+  else { MENU[linkCtx.gi].items.splice(linkCtx.ii, 1); MENU[newG].items.push(item); }
+  $('dlgLink').close(); markDirty();
+});
+$('fGroup').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('gn').value.trim(); if(!name) return;
+  if(groupCtx.gi == null) MENU.push({group:name, items:[]}); else MENU[groupCtx.gi].group = name;
+  $('dlgGroup').close(); markDirty();
+});
+$('fCfg').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = { owner:$('co').value.trim(), repo:$('cr').value.trim(), branch:$('cb').value.trim() || 'main', token:$('ct').value.trim() };
+  try { localStorage.setItem('s7cfg', JSON.stringify(c)); } catch {}
+  $('dlgCfg').close();
+  if(afterCfg && c.token) enterEdit();
+});
+
+/* ============ ปุ่มต่างๆ ในโหมดแก้ไข ============ */
+function swap(arr, a, b){ if(b < 0 || b >= arr.length) return; [arr[a], arr[b]] = [arr[b], arr[a]]; }
+$('menu').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if(!b || !editing) return;
+  const a = b.dataset.a, gi = Number(b.dataset.g), ii = b.dataset.i == null ? null : Number(b.dataset.i);
+  if(a === 'g-up'){ swap(MENU, gi, gi-1); markDirty(); }
+  else if(a === 'g-down'){ swap(MENU, gi, gi+1); markDirty(); }
+  else if(a === 'g-edit') openGroup(gi);
+  else if(a === 'g-del'){ if(confirm(`ลบกลุ่ม "${MENU[gi].group}" และลิงก์ในกลุ่ม ${MENU[gi].items.length} รายการ?`)){ MENU.splice(gi,1); markDirty(); } }
+  else if(a === 'i-add') openLink(gi, null);
+  else if(a === 'i-edit') openLink(gi, ii);
+  else if(a === 'i-up'){ swap(MENU[gi].items, ii, ii-1); markDirty(); }
+  else if(a === 'i-down'){ swap(MENU[gi].items, ii, ii+1); markDirty(); }
+  else if(a === 'i-del'){ if(confirm(`ลบลิงก์ "${MENU[gi].items[ii].title}" ?`)){ MENU[gi].items.splice(ii,1); markDirty(); } }
+});
+$('addGroup').addEventListener('click', () => openGroup(null));
+$('cfgBtn').addEventListener('click', () => openCfg(false));
+$('saveBtn').addEventListener('click', saveRemote);
+$('cancelBtn').addEventListener('click', exitEdit);
+$('editBtn').addEventListener('click', enterEdit);
+window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+/* ============ เข้า/ออกจากระบบ ============ */
+async function showHub(user){
+  me = user;
   $('login').hidden = true; $('hub').hidden = false;
-  $('who').textContent = name;
-  renderMenu();
+  $('who').textContent = user.name;
+  $('editBtn').hidden = !isAdmin();
+  await loadMenu();
+  render();
 }
 function showLogin(){
-  $('hub').hidden = true; $('login').hidden = false;
+  me = null; editing = false; dirty = false;
+  $('hub').hidden = true; $('toolbar').hidden = true; $('login').hidden = false;
   $('p').value = ''; $('u').focus();
 }
 
@@ -195,20 +456,24 @@ $('form').addEventListener('submit', async e => {
   const name = await tryLogin(id, pw);
   btn.disabled = false;
   if(name){
-    try { sessionStorage.setItem('s7hub', JSON.stringify({n:name, t:Date.now()})); } catch {}
-    showHub(name);
+    try { sessionStorage.setItem('s7hub', JSON.stringify({n:name, i:id, t:Date.now()})); } catch {}
+    showHub({id, name});
   } else {
     $('err').textContent = 'รหัสพนักงานหรือรหัสผ่านไม่ถูกต้อง';
     $('p').value = ''; $('p').focus();
   }
 });
-$('logout').addEventListener('click', () => { try { sessionStorage.removeItem('s7hub'); } catch {} showLogin(); });
-$('q').addEventListener('input', e => renderMenu(e.target.value));
+$('logout').addEventListener('click', () => {
+  if(dirty && !confirm('มีการแก้ไขที่ยังไม่ได้บันทึก ออกจากระบบเลยใช่ไหม?')) return;
+  try { sessionStorage.removeItem('s7hub'); } catch {}
+  showLogin();
+});
+$('q').addEventListener('input', () => render());
 
 (function restore(){
   try {
     const s = JSON.parse(sessionStorage.getItem('s7hub') || 'null');
-    if(s && Date.now() - s.t < 8*3600*1000) return showHub(s.n);
+    if(s && Date.now() - s.t < 8*3600*1000) return showHub({id:s.i, name:s.n});
   } catch {}
   $('u').focus();
 })();
