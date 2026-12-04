@@ -18,14 +18,14 @@
     "group": "ตัวช่วยขาย",
     "items": [
       {
-        "title": "ระบบติดตามลูกค้า Cover+",
-        "url": "https://script.google.com/macros/s/AKfycbzSrI6SG5tNauC0B-WED7CViEZnlfMZd_zSygb1jRM/dev",
-        "desc": "ลูกค้าไม่รับวันนี้ก็ตามลูกค้ากลับมาซื้อสิ !!"
-      },
-      {
         "title": "ตารางงาน 2744",
         "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxJpML_YtgGpDgv9Ke6_bB54U_7ag9ZJk5aVVOTdQoTWU96YIBBbTVAsE2NbCTMMk6yq3WDHIrv__h/pubhtml#gid=466148926",
         "desc": "(เช็คตารางการทำงานที่นี่) จะลาจะอะไรแจ้งล่วงหน้านะ"
+      },
+      {
+        "title": "ระบบติดตามลูกค้า Cover+",
+        "url": "https://script.google.com/macros/s/AKfycbzSrI6SG5tNauC0B-WED7CViEZnlfMZd_zSygb1jRM/dev",
+        "desc": "ลูกค้าไม่รับวันนี้ก็ตามลูกค้ากลับมาซื้อสิ !!"
       },
       {
         "title": "Apple Info. คู่มือจำเพาะ และ รายการดาวน์โหลด",
